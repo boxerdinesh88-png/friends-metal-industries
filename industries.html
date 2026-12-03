@@ -126,19 +126,47 @@
     }
     .industry-tab {
       background: white;
-      border-radius: 60px;
+      border-radius: 30px;
       padding: 0.5rem;
       box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      width: fit-content;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .industry-tab .nav {
+      justify-content: center;
+      gap: 0.25rem;
     }
     .industry-tab .nav-link {
       border-radius: 60px;
       padding: 0.8rem 1.8rem;
       color: var(--navy);
       font-weight: 600;
+      white-space: nowrap;
+    }
+    .industry-tab .nav-link:hover {
+      color: var(--accent-orange);
     }
     .industry-tab .nav-link.active {
       background-color: var(--accent-orange);
       color: white;
+    }
+    @media (max-width: 767px) {
+      .industry-tab .nav-link { padding: 0.6rem 1rem; font-size: 0.9rem; }
+    }
+    .bg-metal {
+      background-color: var(--metal-grey);
+    }
+    .approval-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 40px;
+      padding: 0.6rem 1.2rem;
+      margin: 0.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
     .industry-detail-card {
       background: white;
@@ -170,6 +198,31 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .client-logo-card.reveal { opacity: 1; transform: none; transition: none; }
+    }
+    /* Desktop: one row that loops left to right; JS appends a copy of the cards (.clone) so the loop has no gap */
+    @media (min-width: 992px) {
+      .client-marquee {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+        padding: 0.5rem 0;
+      }
+      .client-marquee .client-grid {
+        display: flex;
+        width: max-content;
+        animation: client-marquee 35s linear infinite;
+      }
+      .client-marquee:hover .client-grid { animation-play-state: paused; }
+      .client-marquee .client-logo-card { flex: 0 0 240px; }
+    }
+    /* shift by one full set of cards plus one gap (gap is 1.5rem) */
+    @keyframes client-marquee {
+      from { transform: translateX(calc(-50% - 0.75rem)); }
+      to   { transform: translateX(0); }
+    }
+    @media (max-width: 991px), (prefers-reduced-motion: reduce) {
+      .client-logo-card.clone { display: none; }
+      .client-marquee .client-grid { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
     }
   </style>
 </head>
@@ -456,6 +509,7 @@
       <p class="mx-auto text-secondary" style="max-width: 700px;">We are proud to be associated with industry leaders who trust us for quality and reliability.</p>
     </div>
 
+    <div class="client-marquee">
     <div class="client-grid">
       <!-- Motherson Sumi -->
       <div class="client-logo-card">
@@ -494,6 +548,7 @@
         <p class="small text-secondary">Machined components for commercial paint booths.</p>
       </div>
     </div>
+    </div>
 
     <div class="text-center mt-5">
       <p class="text-secondary">...and many more trusted partners across industries.</p>
@@ -509,9 +564,9 @@
         <span class="fw-bold me-3">Industry Approvals:</span>
       </div>
       <div class="col-md-auto">
-        <span class="badge bg-navy text-white p-3 mx-2 mb-2"><i class="bi bi-check-circle me-1"></i> ISO 9001:2015 Certified</span>
-        <span class="badge bg-metal text-white p-3 mx-2 mb-2"><i class="bi bi-train-front me-1"></i> Railways Approved Vendor</span>
-        <span class="badge bg-navy text-white p-3 mx-2 mb-2"><i class="bi bi-car-front me-1"></i> Tier-1 Automotive Supplier</span>
+        <span class="approval-badge bg-navy text-white"><i class="bi bi-check-circle"></i> ISO 9001:2015 Certified</span>
+        <span class="approval-badge bg-metal text-white"><i class="bi bi-train-front"></i> Railways Approved Vendor</span>
+        <span class="approval-badge bg-navy text-white"><i class="bi bi-car-front"></i> Tier-1 Automotive Supplier</span>
       </div>
     </div>
   </div>
@@ -575,6 +630,15 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+  // Duplicate the customer cards so the desktop marquee loops seamlessly (copies are hidden from screen readers).
+  const clientGrid = document.querySelector('.client-marquee .client-grid');
+  [...clientGrid.children].forEach(card => {
+    const copy = card.cloneNode(true);
+    copy.classList.add('clone');
+    copy.setAttribute('aria-hidden', 'true');
+    clientGrid.appendChild(copy);
+  });
+
   // Fade customer cards in as they scroll into view.
   const revealIO = new IntersectionObserver((entries, o) => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('show'); o.unobserve(e.target); }
