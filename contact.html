@@ -123,14 +123,13 @@
       border-radius: 24px;
       overflow: hidden;
       box-shadow: 0 15px 30px -8px rgba(0,0,0,0.1);
-      height: 100%;
-      min-height: 350px;
+      height: 350px;
     }
     .map-container iframe {
       width: 100%;
       height: 100%;
-      min-height: 350px;
       border: 0;
+      display: block;
     }
     .footer {
       background-color: #0b1622;
@@ -158,6 +157,10 @@
       font-weight: 500;
       padding: 0.6rem 2rem;
       border-radius: 40px;
+      white-space: nowrap;
+    }
+    .btn-outline-navy.btn-sm {
+      padding: 0.45rem 1.1rem;
     }
     .btn-outline-navy:hover {
       background-color: var(--navy);
@@ -441,7 +444,7 @@
           <h5 class="fw-bold">Mr. Rajesh Arora</h5>
           <p class="text-accent fw-semibold mb-2">Founder & Proprietor</p>
           <p class="small text-secondary mb-3">Mechanical Engineer with 35+ years experience. Handles strategic partnerships and key accounts.</p>
-          <div class="d-flex justify-content-center gap-3">
+          <div class="d-flex flex-wrap justify-content-center gap-2">
             <a href="tel:+919811144294" class="btn btn-outline-navy btn-sm"><i class="bi bi-telephone me-1"></i> +91 98111 44294</a>
             <a href="mailto:fmindustries_431@hotmail.com" class="btn btn-outline-navy btn-sm"><i class="bi bi-envelope me-1"></i> Email</a>
           </div>
@@ -453,7 +456,7 @@
           <h5 class="fw-bold">Mr. Karan Arora</h5>
           <p class="text-accent fw-semibold mb-2">Next-Gen Leadership</p>
           <p class="small text-secondary mb-3">Handles technical queries, design reviews, RFQs, and business development.</p>
-          <div class="d-flex justify-content-center gap-3">
+          <div class="d-flex flex-wrap justify-content-center gap-2">
             <a href="tel:+919958093793" class="btn btn-outline-navy btn-sm"><i class="bi bi-telephone me-1"></i> +91 99580 93793</a>
             <a href="mailto:fmindustries_431@hotmail.com" class="btn btn-outline-navy btn-sm"><i class="bi bi-envelope me-1"></i> Email</a>
           </div>
